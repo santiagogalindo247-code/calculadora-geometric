@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Geométrica Santiago Galindo</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+}
+
+.contenedor{
+    width:400px;
+    margin:40px auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    color:#0d6efd;
+}
+
+label{
+    font-weight:bold;
+}
+
+select,input{
+    width:100%;
+    padding:10px;
+    margin-top:8px;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#0d6efd;
+    color:white;
+    border:none;
+    border-radius:5px;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#084eb1;
+}
+
+#resultado{
+    margin-top:20px;
+    text-align:center;
+    font-size:22px;
+    color:green;
+    font-weight:bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1>Calculadora Geométrica Santiago Galindo</h1>
+
+<label>Seleccione la figura</label>
+
+<select id="figura" onchange="cambiarTexto()">
+<option value="cuadrado">Cuadrado (Área)</option>
+<option value="circulo">Círculo (Área)</option>
+<option value="cubo">Cubo (Volumen)</option>
+<option value="esfera">Esfera (Volumen)</option>
+</select>
+
+<label id="texto">Lado</label>
+
+<input type="number" id="valor" placeholder="Ingrese el valor">
+
+<button onclick="calcular()">Calcular</button>
+
+<div id="resultado"></div>
+
+</div>
+
+<script>
+
+function cambiarTexto(){
+
+let figura=document.getElementById("figura").value;
+
+if(figura=="circulo" || figura=="esfera"){
+document.getElementById("texto").innerHTML="Radio";
+}else{
+document.getElementById("texto").innerHTML="Lado";
+}
+
+}
+
+function calcular(){
+
+let figura=document.getElementById("figura").value;
+let valor=parseFloat(document.getElementById("valor").value);
+
+let resultado=0;
+
+if(isNaN(valor)){
+document.getElementById("resultado").innerHTML="Ingrese un valor válido";
+return;
+}
+
+switch(figura){
+
+case "cuadrado":
+resultado=valor*valor;
+break;
+
+case "circulo":
+resultado=Math.PI*valor*valor;
+break;
+
+case "cubo":
+resultado=valor*valor*valor;
+break;
+
+case "esfera":
+resultado=(4/3)*Math.PI*Math.pow(valor,3);
+break;
+
+}
+
+document.getElementById("resultado").innerHTML="Resultado: "+resultado.toFixed(2);
+
+}
+
+</script>
+
+</body>
+</html>
